@@ -249,12 +249,12 @@ void enable_all_motor(void)
 //零位参数
 void zero_para_motor(void)
 {
-    motor_1.kv = 0.3;
-    motor_2.kv = 0.3;
-    motor_3.kv = 0.3;
-    motor_4.kv = 0.3;
-    motor_5.kv = 0.2;
-    motor_6.kv = 0.1;
+    motor_1.kv = MOTOR_1_kv;
+    motor_2.kv = MOTOR_2_kv;
+    motor_3.kv = MOTOR_3_kv;
+    motor_4.kv = MOTOR_4_kv;
+    motor_5.kv = MOTOR_5_kv;
+    motor_6.kv = MOTOR_6_kv;
     motor_1.kp = 0.0;
     motor_2.kp = 0.0;
     motor_3.kp = 0.0;
@@ -318,67 +318,32 @@ bool arm_zeroposition_check(void)
 //位置跟踪力矩限制(一般保护)
 void motor_energy_limit(float motor1_limit,float motor2_limit,float motor3_limit,float motor4_limit,float motor5_limit,float motor6_limit)
 {
-    float motor_move_energy;
+    auto limit_motor = [](MotorControlSet &motor, float limit)
+    {
+        if(limit <= 0.0f || motor.kp <= 0.0f)
+        {
+            return;
+        }
 
-    motor_move_energy = motor_1.kp*(motor_1.pos_target-motor_1.pos);
-    if(motor_move_energy>motor1_limit)
-    {
-        motor_1.pos_target = (motor1_limit/motor_1.kp) + motor_1.pos;
-    }
-    else if(motor_move_energy<(-1.0*motor1_limit))
-    {
-        motor_1.pos_target = (-1.0)*(motor1_limit/motor_1.kp) + motor_1.pos;
-    }
+        float motor_move_energy = motor.kp * (motor.pos_target - motor.pos);
+        float motor_max_delta   = limit / motor.kp;
 
-    motor_move_energy = motor_2.kp*(motor_2.pos_target-motor_2.pos);
-    if(motor_move_energy>motor2_limit)
-    {
-        motor_2.pos_target = (motor2_limit/motor_2.kp) + motor_2.pos;
-    }
-    else if(motor_move_energy<(-1.0*motor2_limit))
-    {
-        motor_2.pos_target = (-1.0)*(motor2_limit/motor_2.kp) + motor_2.pos;
-    }
+        if(motor_move_energy > limit)
+        {
+            motor.pos_target = motor.pos + motor_max_delta;
+        }
+        else if(motor_move_energy < (-1.0f * limit))
+        {
+            motor.pos_target = motor.pos - motor_max_delta;
+        }
+    };
 
-    motor_move_energy = motor_3.kp*(motor_3.pos_target-motor_3.pos);
-    if(motor_move_energy>motor3_limit)
-    {
-        motor_3.pos_target = (motor3_limit/motor_3.kp) + motor_3.pos;
-    }
-    else if(motor_move_energy<(-1.0*motor3_limit))
-    {
-        motor_3.pos_target = (-1.0)*(motor3_limit/motor_3.kp) + motor_3.pos;
-    }
-
-    motor_move_energy = motor_4.kp*(motor_4.pos_target-motor_4.pos);
-    if(motor_move_energy>motor4_limit)
-    {
-        motor_4.pos_target = (motor4_limit/motor_4.kp) + motor_4.pos;
-    }
-    else if(motor_move_energy<(-1.0*motor4_limit))
-    {
-        motor_4.pos_target = (-1.0)*(motor4_limit/motor_4.kp) + motor_4.pos;
-    }
-
-    motor_move_energy = motor_5.kp*(motor_5.pos_target-motor_5.pos);
-    if(motor_move_energy>motor5_limit)
-    {
-        motor_5.pos_target = (motor5_limit/motor_5.kp) + motor_5.pos;
-    }
-    else if(motor_move_energy<(-1.0*motor5_limit))
-    {
-        motor_5.pos_target = (-1.0)*(motor5_limit/motor_5.kp) + motor_5.pos;
-    }
-
-    motor_move_energy = motor_6.kp*(motor_6.pos_target-motor_6.pos);
-    if(motor_move_energy>motor6_limit)
-    {
-        motor_6.pos_target = (motor6_limit/motor_6.kp) + motor_6.pos;
-    }
-    else if(motor_move_energy<(-1.0*motor6_limit))
-    {
-        motor_6.pos_target = (-1.0)*(motor6_limit/motor_6.kp) + motor_6.pos;
-    }
+    limit_motor(motor_1, motor1_limit);
+    limit_motor(motor_2, motor2_limit);
+    limit_motor(motor_3, motor3_limit);
+    limit_motor(motor_4, motor4_limit);
+    limit_motor(motor_5, motor5_limit);
+    limit_motor(motor_6, motor6_limit);
 }
 
 //电机极限角度限制(关键保护，需要进2次急停状态消除)

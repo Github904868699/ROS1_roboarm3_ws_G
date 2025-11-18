@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com)
      Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
-     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter
+     更新 DH/几何时请直接修改各 joint 的 origin xyz/rpy，且同步更新 MoveIt 副本 src/003_moveit_config/config/gazebo_robot_arm.urdf。 -->
 <robot name="robot_arm">
 <!-- Used for fixing robot to Gazebo 'base_link'，添加world坐标系用于解决机械臂未与世界坐标系固连的问题 -->
     <link name="world"/>
