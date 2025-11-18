@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com)
      Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
-     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter
+     若替换机械臂 DH/几何参数，请与 src/robot_arm/urdf/robot_arm.urdf 保持一致。 -->
 <robot name="robot_arm">
     <link name="base_link">
         <inertial>

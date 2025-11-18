@@ -7,6 +7,14 @@ ros 下机器人工作空间：roboarm3_ws： 中
 文件夹（二）dm_motor 下发关节指令数据以及接收规划指令数据
 文件夹（三）robot_arm：机器人结构参数
 文件夹（四）armcontrol_demo_pkg：机器人控制界面
+
+## 修改机械臂参数的入口
+- **DH/URDF 模型**：
+  - 物理模型和 DH 参数直接写在 `src/robot_arm/urdf/robot_arm.urdf`（以及 MoveIt 用到的 `src/003_moveit_config/config/gazebo_robot_arm.urdf` 的副本）里，更新关节 `origin xyz/rpy` 或替换完整 URDF 后，重新加载 `robot_description` 即可。
+  - 如果更换了 URDF，请同步替换上面两个文件，确保 Gazebo、MoveIt 与底层驱动看到的 kinematics 一致。
+- **电机 MIT 控制增益与扭矩上限**：
+  - `src/dm_motor/include/dm_motor/motor_config.h` 中的 `MOTOR_*_kp`、`MOTOR_*_kv`、`DM*_*_T_MAX` 等宏控制位置增益、速度增益以及扭矩限制。当前默认位置增益为 0、速度增益为 10、扭矩限制为 10，满足 "p_int=0 / v_int=10 / t_int*=10" 的需求。
+  - 上电和初始化阶段的增益下发逻辑在 `src/dm_motor/src/motor_control.cpp` 的 `zero_para_motor` 与状态机分支中，需要一致调整。
 终端运行指令：
 roscore  //说明ros安装成功；ros启动
 #在工作空间内右键选择打开终端

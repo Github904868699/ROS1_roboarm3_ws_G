@@ -10,7 +10,7 @@ using namespace std;
 //DM电机 MIT控制协议限幅参数
 #define KP_MAX 500
 #define KP_MIN 0
-#define KD_MAX 5
+#define KD_MAX 10
 #define KD_MIN 0
 
 //DM4310电机
@@ -26,24 +26,24 @@ using namespace std;
 #define DM4340_P_MIN -12.5
 #define DM4340_V_MAX  10.0
 #define DM4340_V_MIN -10.0
-#define DM4340_T_MAX  28.0
-#define DM4340_T_MIN -28.0
+#define DM4340_T_MAX  10.0
+#define DM4340_T_MIN -10.0
 
 //DM6006电机
 #define DM6006_P_MAX  12.5
 #define DM6006_P_MIN -12.5
 #define DM6006_V_MAX  45.0
 #define DM6006_V_MIN -45.0
-#define DM6006_T_MAX  12.0
-#define DM6006_T_MIN -12.0
+#define DM6006_T_MAX  10.0
+#define DM6006_T_MIN -10.0
 
 //DM8006电机
 #define DM8006_P_MAX  12.5
 #define DM8006_P_MIN -12.5
 #define DM8006_V_MAX  25.0
 #define DM8006_V_MIN -25.0
-#define DM8006_T_MAX  20.0
-#define DM8006_T_MIN -20.0
+#define DM8006_T_MAX  10.0
+#define DM8006_T_MIN -10.0
 
 //关节电机ID
 #define MOTOR_1 0x01
@@ -64,20 +64,20 @@ using namespace std;
 #define MOTOR_4_OFFSET 0
 
 //电机控制参数
-#define MOTOR_1_kp 200
-#define MOTOR_2_kp 280
-#define MOTOR_3_kp 220
-#define MOTOR_4_kp 50
-#define MOTOR_5_kp 50
-#define MOTOR_6_kp 10
+#define MOTOR_1_kp 0
+#define MOTOR_2_kp 0
+#define MOTOR_3_kp 0
+#define MOTOR_4_kp 0
+#define MOTOR_5_kp 0
+#define MOTOR_6_kp 0
 
 
-#define MOTOR_1_kv 1.2
-#define MOTOR_2_kv 1.8
-#define MOTOR_3_kv 1.4
-#define MOTOR_4_kv 0.4
-#define MOTOR_5_kv 0.2
-#define MOTOR_6_kv 0.1
+#define MOTOR_1_kv 10.0
+#define MOTOR_2_kv 10.0
+#define MOTOR_3_kv 10.0
+#define MOTOR_4_kv 10.0
+#define MOTOR_5_kv 10.0
+#define MOTOR_6_kv 10.0
 
 //时间参数
 #define ZERO_RETURN_TIME 1.2
